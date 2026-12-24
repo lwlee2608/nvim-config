@@ -7,6 +7,8 @@ Based on [NvChad](https://github.com/NvChad/NvChad) with additional plugins:
 - Rust, Go, C++, Python LSP
 - Github Copilot
 
+Locked to Neovim 0.12.6 with [bob](https://github.com/MordechaiHadad/bob).
+
 ## Installation
 
 ```bash
