@@ -13,6 +13,18 @@ opt.laststatus = 3 -- global statusline
 opt.showmode = false
 
 opt.clipboard = "unnamedplus"
+
+-- Copy over OSC 52 so yanks reach the client clipboard over SSH; paste from the
+-- unnamed register because many terminals block OSC 52 reads.
+local osc52 = require "vim.ui.clipboard.osc52"
+local function paste()
+  return { vim.fn.split(vim.fn.getreg "", "\n"), vim.fn.getregtype "" }
+end
+g.clipboard = {
+  name = "OSC 52",
+  copy = { ["+"] = osc52.copy "+", ["*"] = osc52.copy "*" },
+  paste = { ["+"] = paste, ["*"] = paste },
+}
 opt.cursorline = true
 
 -- Indenting
