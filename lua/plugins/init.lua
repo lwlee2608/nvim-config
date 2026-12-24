@@ -70,23 +70,22 @@ local default_plugins = {
     config = function(_, opts)
       require("core.utils").load_mappings "blankline"
       dofile(vim.g.base46_cache .. "blankline")
+      -- v2 needs nvim-treesitter.ts_utils, which the main branch removed. It also loads its utils under both names.
+      for _, name in ipairs { "indent_blankline.utils", "indent_blankline/utils" } do
+        require(name).get_current_context = require "plugins.configs.blankline_context"
+      end
       require("indent_blankline").setup(opts)
     end,
   },
 
   {
     "nvim-treesitter/nvim-treesitter",
-    init = function()
-      require("core.utils").lazy_load "nvim-treesitter"
-    end,
-    cmd = { "TSInstall", "TSBufEnable", "TSBufDisable", "TSModuleInfo" },
+    branch = "main",
+    lazy = false,
     build = ":TSUpdate",
-    opts = function()
-      return require "plugins.configs.treesitter"
-    end,
-    config = function(_, opts)
+    config = function()
       dofile(vim.g.base46_cache .. "syntax")
-      require("nvim-treesitter.configs").setup(opts)
+      require "plugins.configs.treesitter"
     end,
   },
 
